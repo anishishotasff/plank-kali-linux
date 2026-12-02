@@ -1,0 +1,187 @@
+# =============================================================================
+# kali-taskbar — example configuration file
+#
+# Copy this file to ~/.config/kali-taskbar/config.toml and edit as needed.
+# Every key is optional; missing keys fall back to the built-in defaults.
+# Restart the bar (or kill and re-run kali-taskbar) to apply changes.
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# [bar] — physical bar properties
+# -----------------------------------------------------------------------------
+[bar]
+
+# Bar height in pixels.
+height = 32
+
+# "top" pins the bar to the top of the screen; "bottom" pins it to the bottom.
+position = "top"
+
+# Monitor index (0 = primary).  Set to 1 for a second display.
+monitor = 0
+
+# How often to poll window state and system metrics, in milliseconds.
+# Lower values feel snappier but consume slightly more CPU.
+poll_interval_ms = 2000
+
+
+# -----------------------------------------------------------------------------
+# [theme] — colours and typography
+# All colour values are CSS-style hex strings: #rrggbb or #rrggbbaa.
+# -----------------------------------------------------------------------------
+[theme]
+
+# Dark background matching Kali's default GTK theme.
+bg          = "#1a1a2e"
+fg          = "#e0e0e0"
+border      = "#2d2d44"
+hover_bg    = "#2d2d44"
+
+# Active window button background / foreground.
+active_bg   = "#4a90d9"
+active_fg   = "#ffffff"
+
+# Accent colour used for the active workspace indicator.
+accent      = "#4a90d9"
+
+# Status colours.
+warning     = "#ff6b6b"
+success     = "#51cf66"
+
+# Font family (must be installed on the system).
+font_family = "DejaVu Sans"
+
+# Font size in points.
+font_size   = 11
+
+
+# -----------------------------------------------------------------------------
+# [clock] — time display
+# -----------------------------------------------------------------------------
+[clock]
+
+# strftime format string.  Default is 24-hour with seconds.
+format = "%H:%M:%S"
+
+# IANA timezone name, e.g. "UTC", "Europe/London", "America/New_York".
+# Leave empty ("") to use the system's local timezone.
+timezone = ""
+
+# When true, hover over the clock to see the full date and UTC time.
+# Helpful when writing pentest reports that need UTC timestamps.
+show_date_tooltip = true
+
+
+# -----------------------------------------------------------------------------
+# [network] — interface monitoring
+# -----------------------------------------------------------------------------
+[network]
+
+# Interfaces to highlight in the network label.  Others are still shown in
+# the hover tooltip but not in the bar text.
+interfaces = ["eth0", "wlan0", "tun0"]
+
+# Interfaces that count as VPN.  If any of these is up, VPN is considered active.
+vpn_interfaces = ["tun0", "wg0"]
+
+# Set to true to show a prominent warning when no VPN interface is up.
+# Useful when you always want to be tunnelled through a VPN during engagements.
+expect_vpn = false
+
+
+# -----------------------------------------------------------------------------
+# [[pinned]] — quick-launch buttons (one [[pinned]] block per tool)
+# -----------------------------------------------------------------------------
+# Each entry requires:
+#   name    — tooltip and accessibility label
+#   command — shell command to run (supports arguments and shell syntax)
+#   icon    — freedesktop icon name (checked against the current GTK icon theme)
+#
+# Add, remove, or reorder entries freely.
+
+[[pinned]]
+name    = "Terminal"
+command = "xfce4-terminal"
+icon    = "utilities-terminal"
+
+[[pinned]]
+name    = "Nmap"
+command = "xfce4-terminal --title='Nmap' -e 'bash -c \"nmap; exec bash\"'"
+icon    = "network-wired"
+
+[[pinned]]
+name    = "Burp Suite"
+command = "burpsuite"
+icon    = "applications-internet"
+
+[[pinned]]
+name    = "Wireshark"
+command = "wireshark"
+icon    = "wireshark"
+
+[[pinned]]
+name    = "Metasploit"
+command = "xfce4-terminal --title='Metasploit' -e 'bash -c \"msfconsole; exec bash\"'"
+icon    = "applications-system"
+
+[[pinned]]
+name    = "Gobuster"
+command = "xfce4-terminal --title='Gobuster' -e 'bash -c \"gobuster; exec bash\"'"
+icon    = "system-search"
+
+[[pinned]]
+name    = "Bloodhound"
+command = "bloodhound"
+icon    = "applications-other"
+
+[[pinned]]
+name    = "Firefox"
+command = "firefox"
+icon    = "firefox"
+
+
+# -----------------------------------------------------------------------------
+# [listener] — "Start Listener" button
+# -----------------------------------------------------------------------------
+[listener]
+
+# Port pre-filled in the dialog.
+default_port = 4444
+
+# Terminal command prefix.  The nc invocation is appended in quotes.
+# Examples:
+#   "xfce4-terminal -e"
+#   "gnome-terminal -- bash -c"
+#   "xterm -e"
+terminal_command = "xfce4-terminal -e"
+
+
+# -----------------------------------------------------------------------------
+# [clipboard] — clipboard history (optional extra)
+# -----------------------------------------------------------------------------
+[clipboard]
+
+# Set to false to hide the clipboard indicator entirely.
+enabled = true
+
+# Maximum number of clipboard entries to remember.
+max_entries = 20
+
+
+# -----------------------------------------------------------------------------
+# [quick_actions] — lock / suspend / logout / reboot / shutdown
+# -----------------------------------------------------------------------------
+[quick_actions]
+
+# Ask for confirmation before rebooting or shutting down.
+confirm_reboot   = true
+confirm_shutdown = true
+
+# Commands for each action.  These run as the current user via logind;
+# no sudo is required for reboot/poweroff on a standard Kali install.
+lock_command     = "xflock4"
+suspend_command  = "systemctl suspend"
+logout_command   = "xfce4-session-logout --logout"
+reboot_command   = "systemctl reboot"
+shutdown_command = "systemctl poweroff"
